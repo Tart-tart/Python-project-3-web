@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Half-Baked Tartart Lab</title>
+    <link rel="stylesheet" href="{% static 'blogs/style.css' %}">
+</head>
+<body class="landing-body">
+    <main class="landing-wrap">
+        <a class="scene" href="{% url 'tart' %}" aria-label="Click the tart to come in">
+            <img class="plate" src="{% static 'blogs/img/plate.png' %}" alt="">
+            <img class="tart" src="{% static 'blogs/img/tart.png' %}" alt="A freshly baked egg tart">
+            <div class="scene-title">
+                <span>Half-Baked</span>
+                <span>Tartart Lab</span>
+            </div>
+        </a>
+
+        <p class="landing-hint">Click the tart to look inside</p>
+        <p class="landing-credit">Tartart &middot; SZU 人工智能专业在读 &middot; from half-baked to fully-baked</p>
+    </main>
+</body>
+</html>

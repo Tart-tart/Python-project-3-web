@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Log in &middot; Half-Baked Tartart Lab{% endblock %}
+
+{% block content %}
+<div class="login-wrap">
+    <div class="card">
+        <h1>Log in</h1>
+        <p class="sub">Welcome back to the lab.</p>
+
+        {% if form.errors %}
+            <div class="message error">Your username and password didn't match. Please try again.</div>
+        {% endif %}
+
+        <form method="post" action="{% url 'login' %}">
+            {% csrf_token %}
+            <div class="field">
+                <label for="id_username">Username</label>
+                <input class="field-input" type="text" name="username" id="id_username" autofocus required>
+            </div>
+            <div class="field">
+                <label for="id_password">Password</label>
+                <input class="field-input" type="password" name="password" id="id_password" required>
+            </div>
+            <input type="hidden" name="next" value="{{ next }}">
+            <div class="actions">
+                <button class="btn btn-berry" type="submit">Log in</button>
+                <a class="btn btn-outline" href="{% url 'home' %}">Back home</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

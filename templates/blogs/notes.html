@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Notes &amp; Posts &middot; Half-Baked Tartart Lab{% endblock %}
+
+{% block content %}
+<div class="page-head">
+    <span class="eyebrow">Slice 01</span>
+    <h1>Notes &amp; Posts</h1>
+    <p>记录 Tartart 从 half-baked 到 fully-baked 的过程。SZU 人工智能专业在读，记录学习生活。</p>
+</div>
+
+<section class="paper" style="margin-bottom:26px;">
+    <h2 style="margin:0 0 6px; font-family:Georgia,'Songti SC',serif; font-size:20px;">About the author</h2>
+    <p style="margin:0; color:#5b4534;">
+        我是 Tartart，深圳大学人工智能学院本科在读。这里放我的课程笔记、做项目时踩过的坑，
+        以及平时一些没头没尾的想法。内容大多还在成型阶段，写下来是为了理清楚，也留个记录。
+    </p>
+</section>
+
+<h2 class="section-title" style="font-family:Georgia,'Songti SC',serif; font-size:20px; margin:0 0 16px;">
+    All posts <span style="font-size:12px; color:var(--muted); font-weight:400;">{{ posts|length }} POST{{ posts|length|pluralize }}</span>
+</h2>
+
+{% if posts %}
+    {% for post in posts %}
+        <article class="post-card">
+            <div class="post-head">
+                <div>
+                    <h3>{{ post.title }}</h3>
+                    <p class="post-meta">
+                        {{ post.date_added|date:"M j, Y · g:i a" }}
+                        <span class="owner-pill">{{ post.owner.username }}</span>
+                    </p>
+                </div>
+                {% if user.is_superuser %}
+                    <a class="btn btn-outline btn-small" href="{% url 'edit_post' post.pk %}">Edit</a>
+                {% endif %}
+            </div>
+            <p class="post-text">{{ post.text }}</p>
+        </article>
+    {% endfor %}
+{% else %}
+    <div class="empty">Nothing here yet. Log in to write the first post.</div>
+{% endif %}
+{% endblock %}

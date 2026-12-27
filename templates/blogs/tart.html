@@ -1,0 +1,34 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Tart &middot; Half-Baked Tartart Lab</title>
+    <link rel="stylesheet" href="{% static 'blogs/style.css' %}">
+</head>
+<body class="tart-body">
+    <main class="tart-wrap">
+        <div class="tart-board">
+            <img class="plate" src="{% static 'blogs/img/plate.png' %}" alt="">
+
+            <div class="tart-pie">
+                <a class="slice slice-tl" href="{% url 'notes' %}" aria-label="Notes and Posts"></a>
+                <a class="slice slice-tr" href="{% url 'projects' %}" aria-label="Projects"></a>
+                <a class="slice slice-bl" href="{% url 'guestbook' %}" aria-label="Guestbook"></a>
+                <span class="slice slice-br" aria-label="Still baking"></span>
+            </div>
+
+            <a class="slice-tag tag-tl" href="{% url 'notes' %}"><span class="num">01</span> Notes &amp; Posts</a>
+            <a class="slice-tag tag-tr" href="{% url 'projects' %}"><span class="num">02</span> Projects</a>
+            <a class="slice-tag tag-bl" href="{% url 'guestbook' %}"><span class="num">03</span> Guestbook</a>
+            <span class="slice-tag slice-tag--soon tag-br" aria-disabled="true"><span class="num">04</span> Still baking&hellip;</span>
+        </div>
+
+        <a class="home-pot" href="{% url 'home' %}" title="Back to Home">
+            <img src="{% static 'blogs/img/teapot.png' %}" alt="Teapot">
+            <span>Back to Home</span>
+        </a>
+    </main>
+</body>
+</html>

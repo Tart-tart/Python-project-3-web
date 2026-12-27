@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Projects &middot; Half-Baked Tartart Lab{% endblock %}
+
+{% block content %}
+<div class="page-head">
+    <span class="eyebrow">Slice 02</span>
+    <h1>Projects</h1>
+    <p>小小作品摊：课程项目、练习和小实验，都摆在这里。</p>
+</div>
+
+{% if user.is_superuser %}
+    <div style="text-align:center; margin-bottom:24px;">
+        <a class="btn btn-berry" href="{% url 'new_project' %}">+ Add a project</a>
+    </div>
+{% else %}
+    <p style="text-align:center; color:var(--muted); font-size:14px; margin:-8px 0 24px;">
+        作品由站长 Tartart 更新，欢迎随便逛逛。
+    </p>
+{% endif %}
+
+{% if projects %}
+    <div class="project-grid">
+        {% for project in projects %}
+            <article class="project-card">
+                <div class="project-thumb">
+                    {% if project.image %}
+                        <img src="{{ project.image.url }}" alt="{{ project.title }}">
+                    {% else %}
+                        <span>still baking&hellip;</span>
+                    {% endif %}
+                </div>
+                <div class="project-body">
+                    <h3>{{ project.title }}</h3>
+                    <div class="project-meta">
+                        by {{ project.owner.username }} &middot; {{ project.date_added|date:"M j, Y" }}
+                    </div>
+                    {% if project.description %}
+                        <p class="project-desc">{{ project.description }}</p>
+                    {% endif %}
+                    <div class="project-links">
+                        {% if project.link %}
+                            <a class="btn btn-outline btn-small" href="{{ project.link }}" target="_blank" rel="noopener">Visit &rarr;</a>
+                        {% endif %}
+                        {% if user.is_superuser %}
+                            <a class="btn btn-outline btn-small" href="{% url 'edit_project' project.pk %}">Edit</a>
+                            <form method="post" action="{% url 'delete_project' project.pk %}" style="display:inline;" onsubmit="return confirm('Delete this project?');">
+                                {% csrf_token %}
+                                <button class="btn btn-danger-ghost" type="submit">Delete</button>
+                            </form>
+                        {% endif %}
+                    </div>
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="empty">No projects yet. Go bake something and put it here.</div>
+{% endif %}
+{% endblock %}

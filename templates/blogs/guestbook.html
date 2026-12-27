@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Guestbook &middot; Half-Baked Tartart Lab{% endblock %}
+
+{% block content %}
+<div class="page-head">
+    <span class="eyebrow">Slice 03</span>
+    <h1>Guestbook</h1>
+    <p>路过留一句话吧。登录后可以留言，也可以删掉自己写的那条。</p>
+</div>
+
+<div class="guestbook-layout">
+    <section class="paper note-form">
+        {% if user.is_authenticated %}
+            <h2 style="margin:0 0 6px; font-family:Georgia,'Songti SC',serif; font-size:19px;">
+                Leave a note as {{ user.username }}
+            </h2>
+            <form method="post" action="{% url 'add_message' %}">
+                {% csrf_token %}
+                {{ form.text }}
+                <div class="actions" style="margin-top:12px;">
+                    <button class="btn btn-berry" type="submit">Stick it on the wall</button>
+                </div>
+            </form>
+        {% else %}
+            <h2 style="margin:0 0 6px; font-family:Georgia,'Songti SC',serif; font-size:19px;">Want to leave a note?</h2>
+            <p style="margin:0 0 14px; color:var(--muted); font-size:14.5px;">
+                留言板只对登录的朋友开放。
+            </p>
+            <a class="btn btn-berry" href="{% url 'login' %}?next={% url 'guestbook' %}">Log in to write</a>
+        {% endif %}
+    </section>
+
+    {% if entries %}
+        {% for entry in entries %}
+            <article class="note">
+                <div class="note-head">
+                    <span><span class="note-author">{{ entry.author.username }}</span>{{ entry.date_added|date:"M j, Y · g:i a" }}</span>
+                </div>
+                <p class="note-text">{{ entry.text }}</p>
+                {% if entry.author == user or user.is_superuser %}
+                    <div class="note-actions">
+                        <form method="post" action="{% url 'delete_message' entry.pk %}" style="display:inline;" onsubmit="return confirm('Delete this note?');">
+                            {% csrf_token %}
+                            <button class="btn btn-danger-ghost" type="submit">Delete</button>
+                        </form>
+                    </div>
+                {% endif %}
+            </article>
+        {% endfor %}
+    {% else %}
+        <div class="empty">The wall is empty. Be the first to leave a note.</div>
+    {% endif %}
+</div>
+{% endblock %}
